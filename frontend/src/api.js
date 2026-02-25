@@ -4,7 +4,7 @@
 
 import axios from "axios";
 
-const BASE = "http://localhost:5000";
+const BASE = "https://dashboard-8pcl.onrender.com";
 
 // Get ALL records (no filters)
 export function getAllData() {
