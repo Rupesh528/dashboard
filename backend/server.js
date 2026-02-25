@@ -1,15 +1,3 @@
-/**
- * server.js
- * Production-ready backend for Visualization Dashboard
- * 
- * Features:
- * - MongoDB Atlas connection
- * - Pagination support
- * - Advanced filtering
- * - Aggregation endpoints for charts
- * - Proper error handling
- * - Clean structured responses
- */
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -19,32 +7,23 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-/* =======================
-   DATABASE CONNECTION
-========================== */
 
-// const uri = "YOUR_MONGODB_ATLAS_CONNECTION_STRING";
-const uri = "mongodb+srv://sahanirupesh528:R7geuELet2HmWTkm@cluster0.xcxjabr.mongodb.net/dashboard-assesment?retryWrites=true&w=majority";
 
+const uri = process.env.MONGO_URI;
 
 mongoose.connect(uri)
-  .then(() => console.log("MongoDB Atlas Connected ✅"))
+  .then(() => console.log("MongoDB  Connected "))
   .catch(err => {
-    console.error("Database Connection Failed ❌");
+    console.error("Database Connection Failed");
     console.error(err.message);
     process.exit(1);
   });
 
-/* =======================
-   MODEL (Flexible Schema)
-========================== */
 
 const DataSchema = new mongoose.Schema({}, { strict: false });
 const Data = mongoose.model("Data", DataSchema, "raw-data");
 
-/* =======================
-   HELPER: Build Filters
-========================== */
+  //  HELPER: Build Filters
 
 function buildQuery(params) {
   const query = {};
@@ -62,9 +41,7 @@ function buildQuery(params) {
   return query;
 }
 
-/* =======================
-   GET ALL DATA (Paginated)
-========================== */
+  //  GET ALL DATA (Paginated)
 
 app.get("/api/data", async (req, res) => {
   try {
@@ -94,9 +71,7 @@ app.get("/api/data", async (req, res) => {
   }
 });
 
-/* =======================
-   FILTERED DATA (Paginated)
-========================== */
+  //  FILTERED DATA (Paginated)
 
 app.get("/api/filter", async (req, res) => {
   try {
@@ -129,10 +104,7 @@ app.get("/api/filter", async (req, res) => {
   }
 });
 
-/* =======================
-   AGGREGATION 1:
-   Average Intensity by Region
-========================== */
+  //  Average Intensity by Region
 
 app.get("/api/analytics/avg-intensity-region", async (req, res) => {
   try {
@@ -158,10 +130,7 @@ app.get("/api/analytics/avg-intensity-region", async (req, res) => {
   }
 });
 
-/* =======================
-   AGGREGATION 2:
-   Topics Distribution Count
-========================== */
+  //  Topics Distribution Count
 
 app.get("/api/analytics/topic-distribution", async (req, res) => {
   try {
@@ -187,9 +156,7 @@ app.get("/api/analytics/topic-distribution", async (req, res) => {
   }
 });
 
-/* =======================
-   FILTER OPTIONS
-========================== */
+  //  FILTER OPTIONS
 
 app.get("/api/filters/options", async (req, res) => {
   try {
@@ -226,9 +193,7 @@ app.get("/api/filters/options", async (req, res) => {
   }
 });
 
-/* =======================
-   GLOBAL ERROR HANDLER
-========================== */
+  //  GLOBAL ERROR HANDLER
 
 app.use((req, res) => {
   res.status(404).json({
@@ -237,10 +202,9 @@ app.use((req, res) => {
   });
 });
 
-/* =======================
-   START SERVER
-========================== */
 
-app.listen(5000, () =>
-  console.log("Server running on port 5000 🚀")
-);
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
